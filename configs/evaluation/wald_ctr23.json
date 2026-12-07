@@ -1,0 +1,12 @@
+{
+  "module": "tabcon.evaluation.ctr23",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/wald_ctr23",
+    "--methods",
+    "Linear-Wald-HC3",
+    "RFF-Wald-HC3",
+    "--cache-dir",
+    "data/ctr23"
+  ]
+}

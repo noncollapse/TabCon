@@ -101,6 +101,17 @@ def take_rows(values: Any, indices: np.ndarray) -> Any:
     return values.iloc[indices] if hasattr(values, "iloc") else values[indices]
 
 
+def validate_interval(truth: np.ndarray, lower: np.ndarray, upper: np.ndarray) -> None:
+    if (
+        truth.ndim != 1 or not len(truth)
+        or lower.shape != truth.shape or upper.shape != truth.shape
+    ):
+        raise ValueError("Expected one interval per test row")
+    valid = np.isfinite(truth) & np.isfinite(lower) & np.isfinite(upper) & (lower <= upper)
+    if not valid.all():
+        raise ValueError("Nonfinite oracle value or invalid interval endpoints")
+
+
 def metrics_from_quantiles(
     quantiles: dict[float, np.ndarray],
     target: np.ndarray,

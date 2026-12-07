@@ -171,6 +171,8 @@ def _sample_noise(
 class PFNEpisodeGenerator:
     """Infinite deterministic-by-seed stream of disposable regression tasks."""
 
+    function_values = staticmethod(_function_values)
+
     def __init__(
         self,
         *,
@@ -222,7 +224,7 @@ class PFNEpisodeGenerator:
             context_scale = np.maximum(X_context.std(axis=0), 1e-6)
             X_query[:, shifted] += shift * context_scale[shifted]
             X_all = np.concatenate([X_context, X_query], axis=0)
-        f_all = _function_values(
+        f_all = self.function_values(
             rng,
             X_all,
             family=family,  # type: ignore[arg-type]

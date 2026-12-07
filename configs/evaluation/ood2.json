@@ -1,0 +1,22 @@
+{
+  "module": "tabcon.evaluation.ood2",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/ood2",
+    "--methods",
+    "TabCon",
+    "Native",
+    "AMP",
+    "Bootstrap",
+    "--selected-systems",
+    "configs/tabcon.json",
+    "--n-estimators",
+    "8",
+    "--mechanisms",
+    "32",
+    "--contexts",
+    "64",
+    "--bootstrap-repeats",
+    "50"
+  ]
+}

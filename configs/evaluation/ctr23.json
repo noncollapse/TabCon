@@ -1,0 +1,18 @@
+{
+  "module": "tabcon.evaluation.ctr23",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/ctr23",
+    "--methods",
+    "Native",
+    "Global",
+    "TabCon",
+    "AMP",
+    "--selected-systems",
+    "configs/tabcon.json",
+    "--n-estimators",
+    "8",
+    "--cache-dir",
+    "data/ctr23"
+  ]
+}

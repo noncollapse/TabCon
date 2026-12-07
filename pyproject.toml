@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-evaluation = ["openml>=0.15"]
+evaluation = ["openml>=0.15", "PyWavelets==1.8.0", "catboost==1.2.10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

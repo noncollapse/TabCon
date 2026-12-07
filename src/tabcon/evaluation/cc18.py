@@ -704,6 +704,7 @@ def write_outputs(
     rows: list[dict[str, Any]],
     run_config: dict[str, Any],
     methods: tuple[str, ...] = METHODS,
+    block: str = "cc18_official_clean",
 ) -> None:
     ensure_no_bad_values(rows)
     atomic_write_json(output_dir / "run_config.json", run_config)
@@ -723,7 +724,7 @@ def write_outputs(
     write_fold_distribution(output_dir, rows, methods)
     write_status(
         output_dir,
-        "cc18_official_clean",
+        block,
         "finished",
         rows=len(rows),
         groups=paired["groups"],

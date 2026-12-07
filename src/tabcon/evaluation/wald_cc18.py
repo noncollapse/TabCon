@@ -177,6 +177,7 @@ def write_final(
     rows: list[dict[str, Any]],
     run_config: dict[str, Any],
     methods: tuple[str, ...],
+    block: str = "wald_cc18_official_clean",
 ) -> None:
     ensure_finite_rows(rows)
     paired = validate_paired_keys(
@@ -193,7 +194,7 @@ def write_final(
     write_json(output_dir / "summary.json", summary)
     write_status(
         output_dir,
-        "wald_cc18_official_clean",
+        block,
         "finished",
         rows=len(rows),
         groups=paired["groups"],

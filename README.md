@@ -24,7 +24,8 @@ The architecture has three components.
 - **TabCon paper.** [Read the PDF on arXiv](https://arxiv.org/pdf/2609.33114).
 - **TabCon checkpoints.** The paper release includes the Global, Shrink, and Expand heads and both the SFT and final RL routers. [Download the checkpoints](https://huggingface.co/Kyleyee/TabCon/resolve/9ef3761e1d4888a1ea59089e68567a1811dc233e/TabPFN-TabCon-paper-checkpoints.tar.gz)
 - **TabPFN backbone.** Obtain the official backbone weights separately. The package pins the TabPFN code revision and includes the custom EpiHead. [TabPFN](https://github.com/PriorLabs/TabPFN/tree/cafab9846ae8a8a68b55625fd8a75421360d40fd)
-- **CC18 data.** The cache builder downloads features from OpenML. The evaluator uses the official folds and generates targets with the benchmark oracle. [Cache builder](src/tabcon/data/prepare_cc18.py)
+- **CC18 data.** The cache builder downloads features from OpenML. The evaluator uses the official folds and generates targets with the benchmark oracle. [OpenML-CC18](https://www.openml.org/search?id=99&study_type=task&type=study) · [Cache builder](src/tabcon/data/prepare_cc18.py)
+- **CTR23 data.** The preparation script fits a CatBoost teacher on the training split of each of the 35 OpenML regression tasks. [OpenML-CTR23](https://www.openml.org/search?id=353&study_type=task&type=study) · [Preparation script](src/tabcon/data/prepare_ctr23.py)
 
 ## 🧩 Installation
 
@@ -82,21 +83,40 @@ ln -s ../outputs/training/rl/best checkpoints/router
 
 ### 3. Run the benchmarks
 
-Choose a suite and run `python scripts/evaluate.py <suite>`. The evaluation files use `Native` for the paper's PI baseline. Model paths are set in the [system configuration](configs/tabcon.json).
+Choose a benchmark below. Both commands in each row evaluate the same tasks. The evaluation files use `Native` for the paper's PI baseline. Model paths are set in the [system configuration](configs/tabcon.json).
 
-| Benchmark | TabCon, PI, Bootstrap, AMP, Global | Linear and RFF Wald baselines |
+| Benchmark | TabPFN-based methods | Linear and RFF Wald baselines |
 |---|---|---|
-| Synthetic ID/OOD | `synthetic` | `wald_synthetic` |
+| Synthetic ID/OOD1 | `synthetic` | `wald_synthetic` |
+| OOD2 held-out functions | `ood2` | `wald_ood2` |
 | Stress tests | `stress` | `wald_stress` |
 | CC18 semi-synthetic | `cc18` | `wald_cc18` |
+| CTR23 CatBoost teacher | `ctr23` | `wald_ctr23` |
 
-For CC18, prepare the OpenML feature cache once and run both suites. The timing experiments are available as `runtime` and `shared_executor`.
+Run each suite with `python scripts/evaluate.py <suite>`. OOD2 generates 32 mechanisms from five function families. Each mechanism uses 64 context draws and 16 fixed queries. The `ood2` suite evaluates TabCon, PI, AMP, and Bootstrap.
+
+```bash
+python scripts/evaluate.py ood2
+python scripts/evaluate.py wald_ood2
+```
+
+For CC18, prepare the OpenML feature cache once and run both suites.
 
 ```bash
 python -m tabcon.data.prepare_cc18 --output-dir data/cc18_x
 python scripts/evaluate.py cc18
 python scripts/evaluate.py wald_cc18
 ```
+
+For CTR23, prepare the 35 OpenML regression tasks once. For each task, the preparation script fits a CatBoost teacher on the official training fold and adds noise to its training predictions. Both suites evaluate coverage against the teacher's noiseless predictions on the full test fold. The `ctr23` suite evaluates TabCon, Global, PI, and AMP.
+
+```bash
+python -m tabcon.data.prepare_ctr23 --output-dir data/ctr23
+python scripts/evaluate.py ctr23
+python scripts/evaluate.py wald_ctr23
+```
+
+The evaluators save per-task metrics in `raw_metrics.csv` and method summaries in `summary.json`. OOD2 writes these files and its per-query metrics under `outputs/evaluation/<suite>/conditional_on_x/`. CTR23 writes to `outputs/evaluation/<suite>/`. Its `overall` summary gives each dataset equal weight, and `overall_query_weighted` weights datasets by their test row counts. The timing experiments are available as `runtime` and `shared_executor`.
 
 <a id="-cc18-results"></a>
 
@@ -124,6 +144,13 @@ python scripts/evaluate.py wald_cc18
   year    = {2026}
 }
 ```
+
+## 🙋 Support
+
+For questions and issues:
+- Open an issue on GitHub
+- Check existing issues for solutions
+- Email us
 
 ## License
 

@@ -301,36 +301,7 @@ def run_conditional(args: argparse.Namespace) -> None:
         per_x_rows.append(row)
     ensure_finite_rows(per_x_rows)
     write_csv_rows(output_dir / "per_x_metrics.csv", per_x_rows)
-    summary: dict[str, Any] = {}
-    grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
-    for row in per_x_rows:
-        grouped.setdefault(str(row["suite"]), {}).setdefault(
-            str(row["system"]), []
-        ).append(row)
-    for suite, by_method in grouped.items():
-        summary[suite] = {}
-        for method, selected in by_method.items():
-            values_out: dict[str, float] = {}
-            for coverage in args.coverages:
-                suffix = int(round(coverage * 100))
-                values = np.asarray(
-                    [row[f"conditional_coverage_{suffix}"] for row in selected]
-                )
-                tail_size = max(1, int(math.ceil(0.2 * len(values))))
-                values_out[f"conditional_coverage_{suffix}_mean"] = float(
-                    np.mean(values)
-                )
-                values_out[f"conditional_coverage_{suffix}_median"] = float(
-                    np.median(values)
-                )
-                values_out[f"conditional_coverage_{suffix}_worst20_mean"] = float(
-                    np.mean(np.sort(values)[:tail_size])
-                )
-                deficits = np.maximum(coverage - values, 0.0)
-                values_out[f"conditional_deficit_{suffix}_cvar80"] = float(
-                    np.mean(np.sort(deficits)[-tail_size:])
-                )
-            summary[suite][method] = values_out
+    summary = summarize_per_x(per_x_rows, args.coverages)
     write_json(output_dir / "per_x_summary.json", summary)
     write_block_outputs(
         output_dir,
@@ -355,6 +326,42 @@ def run_conditional(args: argparse.Namespace) -> None:
         },
         methods=args.methods,
     )
+
+
+def summarize_per_x(
+    rows: list[dict[str, Any]], coverages: list[float] | tuple[float, ...]
+) -> dict[str, Any]:
+    summary: dict[str, Any] = {}
+    grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for row in rows:
+        grouped.setdefault(str(row["suite"]), {}).setdefault(
+            str(row["system"]), []
+        ).append(row)
+    for suite, by_method in grouped.items():
+        summary[suite] = {}
+        for method, selected in by_method.items():
+            values_out: dict[str, float] = {}
+            for coverage in coverages:
+                suffix = int(round(coverage * 100))
+                values = np.asarray(
+                    [row[f"conditional_coverage_{suffix}"] for row in selected]
+                )
+                tail_size = max(1, int(math.ceil(0.2 * len(values))))
+                values_out[f"conditional_coverage_{suffix}_mean"] = float(
+                    np.mean(values)
+                )
+                values_out[f"conditional_coverage_{suffix}_median"] = float(
+                    np.median(values)
+                )
+                values_out[f"conditional_coverage_{suffix}_worst20_mean"] = float(
+                    np.mean(np.sort(values)[:tail_size])
+                )
+                deficits = np.maximum(coverage - values, 0.0)
+                values_out[f"conditional_deficit_{suffix}_cvar80"] = float(
+                    np.mean(np.sort(deficits)[-tail_size:])
+                )
+            summary[suite][method] = values_out
+    return summary
 
 
 def main() -> None:

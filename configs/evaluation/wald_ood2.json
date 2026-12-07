@@ -1,0 +1,14 @@
+{
+  "module": "tabcon.evaluation.ood2",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/wald_ood2",
+    "--methods",
+    "Linear-Wald-HC3",
+    "RFF-Wald-HC3",
+    "--mechanisms",
+    "32",
+    "--contexts",
+    "64"
+  ]
+}
