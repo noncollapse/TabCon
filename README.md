@@ -9,15 +9,17 @@ This repository contains the implementation and experiments from the paper by Ka
 
 ## 🗺️ Project Roadmap
 
-The figure below shows the model architecture and how TabCon is trained and used for inference.
+The figures below show the model architecture and how TabCon is trained.
 
-![Figure 1. TabCon architecture, expert pretraining, router post-training, and inference.](figures/figure-1-architecture.png)
+![The router selects Global and Expansion from three residual experts. The histogram marks the 2.5th and 97.5th percentiles of their mixture.](figures/roadmap-architecture.png)
 
 The architecture has three components.
 
 1. A frozen regression head produces point estimates of the regression function.
 2. Three trainable residual heads (a global head and two specialists) model the distribution of estimation errors.
 3. A trainable router determines how the residual heads are combined.
+
+![Pre-training fits the Global expert and specializes two copies for undercoverage and overcoverage. Post-training fits the router with supervised fine-tuning followed by reinforcement learning.](figures/roadmap-training.png)
 
 ## 🤗 Resources
 
