@@ -1,0 +1,7 @@
+{
+  "module": "tabcon.evaluation.wald_cc18",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/wald_cc18"
+  ]
+}

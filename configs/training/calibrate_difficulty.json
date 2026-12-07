@@ -1,0 +1,15 @@
+{
+  "module": "tabcon.training.calibrate_difficulty",
+  "args": [
+    "--source-checkpoint",
+    "outputs/training/global/best",
+    "--prior-config",
+    "configs/priors/realx_geometry_prior.json",
+    "--output-dir",
+    "outputs/calibration_difficulty",
+    "--seed",
+    "0",
+    "--tasks",
+    "192"
+  ]
+}

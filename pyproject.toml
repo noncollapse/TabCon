@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabcon"
+version = "0.2.0"
+description = "TabCon: amortized confidence intervals for regression functions"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "TabCon authors"}]
+dependencies = [
+  "tabpfn @ git+https://github.com/PriorLabs/TabPFN.git@cafab9846ae8a8a68b55625fd8a75421360d40fd",
+  "numpy>=1.24", "scipy>=1.11", "pandas>=2",
+]
+
+[project.optional-dependencies]
+evaluation = ["openml>=0.15"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+ignore = ["F401"]

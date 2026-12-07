@@ -1,0 +1,17 @@
+{
+  "module": "tabcon.evaluation.shared_executor",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/shared_executor",
+    "--selected-systems",
+    "configs/tabcon.json",
+    "--n-estimators",
+    "8",
+    "--coverages",
+    "0.5",
+    "0.8",
+    "0.9",
+    "0.95",
+    "0.99"
+  ]
+}

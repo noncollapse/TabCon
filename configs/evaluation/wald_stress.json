@@ -1,0 +1,7 @@
+{
+  "module": "tabcon.evaluation.wald_stress",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/wald_stress"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "module": "tabcon.training.calibrate",
+  "args": [
+    "--output-dir",
+    "outputs/calibration",
+    "--source-checkpoint",
+    "outputs/training/global/best",
+    "--prior-config",
+    "configs/priors/realx_geometry_prior.json",
+    "--tasks",
+    "512",
+    "--seed",
+    "0",
+    "--n-estimators",
+    "2"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "systems": {
+    "TabCon": {
+      "kind": "tabcon",
+      "target_mode": "residual_mean",
+      "checkpoint": "checkpoints/router",
+      "source_checkpoint": "checkpoints/global",
+      "expert_checkpoint": "checkpoints/specialists"
+    }
+  }
+}

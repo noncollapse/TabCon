@@ -1,0 +1,15 @@
+{
+  "module": "tabcon.training.calibrate_size",
+  "args": [
+    "--output-dir",
+    "outputs/calibration_size",
+    "--prior-config",
+    "configs/priors/realx_geometry_prior.json",
+    "--seed",
+    "0",
+    "--tasks",
+    "4096",
+    "--query-size",
+    "32"
+  ]
+}

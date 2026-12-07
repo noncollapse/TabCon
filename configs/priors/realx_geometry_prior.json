@@ -1,0 +1,81 @@
+{
+  "config_version": "realx_geometry_prior",
+  "synthetic_only": true,
+  "true_all_feature_mode": true,
+  "cell_budget": 75000,
+  "context_range": [
+    8,
+    2048
+  ],
+  "query_choices": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "feature_range": [
+    1,
+    160
+  ],
+  "train_geometry_weights": {
+    "independent_gaussian": 0.1,
+    "correlated_gaussian": 0.1,
+    "block_correlated": 0.09,
+    "low_rank": 0.1,
+    "anisotropic": 0.08,
+    "heavy_tailed": 0.07,
+    "skewed": 0.06,
+    "multimodal": 0.07,
+    "clustered": 0.07,
+    "near_collinear": 0.07,
+    "mixed_local_global": 0.1,
+    "sparse_latent": 0.09
+  },
+  "train_feature_type_weights": {
+    "continuous": 0.42,
+    "binary": 0.08,
+    "sparse_binary": 0.1,
+    "categorical": 0.08,
+    "onehot": 0.08,
+    "ordinal": 0.06,
+    "mixed": 0.18
+  },
+  "train_mapping_weights": {
+    "linear": 0.07,
+    "sparse_linear": 0.07,
+    "additive_nonlinear": 0.08,
+    "gam": 0.07,
+    "polynomial_interaction": 0.07,
+    "piecewise_smooth": 0.06,
+    "threshold": 0.05,
+    "forest": 0.07,
+    "gp": 0.07,
+    "rff": 0.1,
+    "random_nn": 0.07,
+    "monotone": 0.04,
+    "periodic": 0.05,
+    "localized_bumps": 0.04,
+    "latent_factor": 0.04,
+    "mixed_sparse_dense": 0.05
+  },
+  "train_noise_weights": {
+    "gaussian": 0.3,
+    "heteroscedastic": 0.15,
+    "student_t": 0.1,
+    "skewed": 0.08,
+    "mixture": 0.08,
+    "local_variance": 0.08,
+    "near_zero": 0.08,
+    "high_noise": 0.06,
+    "label_contamination": 0.04,
+    "regime_dependent": 0.03
+  },
+  "rare_mechanism_probabilities": {
+    "missingness": 0.2,
+    "outliers": 0.1,
+    "near_duplicate_rows": 0.05,
+    "rare_subpopulation": 0.08,
+    "extrapolation": 0.08,
+    "d_greater_than_n": 0.08
+  }
+}

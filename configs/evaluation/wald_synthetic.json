@@ -1,0 +1,7 @@
+{
+  "module": "tabcon.evaluation.wald_synthetic",
+  "args": [
+    "--output-dir",
+    "outputs/evaluation/wald_synthetic"
+  ]
+}
